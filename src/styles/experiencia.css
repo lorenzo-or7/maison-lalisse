@@ -1,0 +1,42 @@
+/* Seção "À mesa, sem pressa" (piano). Só é carregada quando o componente Experiencia é ativado. Ver docs/PIANO.md */
+.exp { background: var(--madeira-fundo); color: var(--creme); padding: var(--secao) 0; }
+.exp__topo { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem 3rem; margin-bottom: 2.4rem; }
+.exp h2 { color: var(--creme); }
+.exp__topo p { font-size: 1.125rem; }
+.piano { display: flex; gap: 3px; height: clamp(440px, 64svh, 580px); padding: 14px 14px 0; background: #1a110d; border-top: 10px solid var(--madeira); }
+.tecla { position: relative; flex: 1 1 0; min-width: 0; background: linear-gradient(#e9e1d1, var(--papel) 22%); color: var(--marinho); border-radius: 0 0 6px 6px; transition: flex-grow 0.65s var(--suave); }
+.tecla--on { flex-grow: 5; background: var(--marinho); }
+.tecla h3 { position: absolute; inset: 0; z-index: 3; font: inherit; }
+.tecla h3 button { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 0 0.3rem 1.3rem; outline-offset: -6px; }
+.tecla h3 span { font: 450 clamp(1.05rem, 1.35vw, 1.28rem)/1.15 var(--titulo); text-align: center; }
+.tecla:not(.tecla--on) button:hover span { color: var(--bordo); }
+.tecla:not(.tecla--on) button:focus-visible { outline-color: var(--porcelana); }
+.tecla:not(.tecla--on) button:active { box-shadow: inset 0 12px 16px -8px rgb(46 32 26 / 0.5); }
+.tecla--on h3 { inset: auto 0 5.6rem 0; height: 3.3rem; }
+.tecla--on h3 button { justify-content: flex-start; align-items: center; padding: 0 1.6rem; color: var(--creme); cursor: default; }
+.tecla--on h3 span { font-size: clamp(1.8rem, 3vw, 2.6rem); white-space: nowrap; text-align: left; }
+.tecla--sustenido::after {
+  content: ''; position: absolute; z-index: 4; top: -14px; right: -23px; width: 44px; height: 56%;
+  background: linear-gradient(90deg, #120d0b, #3a3030 22%, #1c1513 60%, #120d0b); border-radius: 0 0 5px 5px;
+  box-shadow: 0 8px 10px -3px rgb(20 12 8 / 0.6); pointer-events: none;
+}
+.tecla__cena { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; opacity: 0; transition: opacity 0.25s; }
+.tecla--on .tecla__cena { opacity: 1; transition: opacity 0.5s 0.12s; }
+.tecla__midia { position: absolute; inset: 0 0 8.9rem; overflow: hidden; }
+.tecla__midia > * { position: absolute; left: 50%; top: 0; width: max(100%, 620px); max-width: none; height: 100%; object-fit: cover; transform: translateX(-50%); }
+.tecla__cena p { position: absolute; left: 0; bottom: 0; width: 600px; max-width: 46vw; height: 5.6rem; padding: 0.2rem 1.6rem 0; line-height: 1.45; color: #e6e0d4; }
+.exp__pe { margin-top: 1.8rem; }
+
+@media (max-width: 860px) {
+  .piano { flex-direction: column; height: auto; padding: 0 0 0 12px; border-top: 0; border-left: 8px solid var(--madeira); }
+  .tecla { flex: none; border-radius: 0 6px 6px 0; background: linear-gradient(90deg, #e9e1d1, var(--papel) 24%); display: grid; grid-template-rows: 76px 0fr; transition: grid-template-rows 0.5s var(--suave); }
+  .tecla--on { grid-template-rows: 76px 1fr; background: var(--marinho); }
+  .tecla h3, .tecla--on h3 { position: relative; inset: auto; height: 76px; }
+  .tecla h3 button, .tecla--on h3 button { align-items: center; justify-content: flex-start; padding: 0 1rem 0 42%; }
+  .tecla h3 span, .tecla--on h3 span { font-size: 1.4rem; text-align: left; }
+  .tecla--sustenido::after { top: auto; right: auto; left: -12px; bottom: -19px; width: 36%; height: 35px; border-radius: 0 5px 5px 0; background: linear-gradient(#120d0b, #3a3030 24%, #1c1513 60%, #120d0b); }
+  .tecla__cena { position: relative; inset: auto; min-height: 0; }
+  .tecla__midia { position: relative; inset: auto; height: 62vw; max-height: 420px; }
+  .tecla__midia > * { width: 100%; }
+  .tecla__cena p { position: static; width: auto; max-width: none; height: auto; padding: 1rem 1.2rem 2.2rem; }
+}
